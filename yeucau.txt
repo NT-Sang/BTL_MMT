@@ -1,0 +1,18 @@
+Mô tả:
+
+Thiết kế và phát triển một chương trình client-server cho phép download các file từ file server về client tương tự như FTP.
+
+- Server: Lưu giữ các file trong một thư mục mặc định và các thư mục con của thư mục mặc định. Khi nhận được lệnh “dir” từ client, server sẽ gửi về cho client một danh sách các file trong thư mục hiện tại. Khi nhận lệnh “cd <directory_name>” thì server sẽ chuyển đến thư mục tương ứng. Khi nhận lệnh “get <file_name>” thì server sẽ gửi file tương ứng về client.
+
+- Client: Có thể chuyển đến khác thư mục khác nhau nằm trong thư mục mặc định trên server (thông qua “cd …”) và xem danh sách các file trong thư mục hiện tại trên server (thông qua “dir …”). Client sử dụng lệnh “get <file_name>” để tải một file tương ứng về máy. Các lệnh trên được đưa vào bàn phím thông qua cửa sổ text.
+
+
+Các nhiệm vụ:
+
+- Thiết kế bộ biên dịch dòng lệnh (command parser) ở phía client, cho phép client “hiểu” các lệnh “cd, dir, get” và các tham số đi kèm.
+
+- Thiết kế giao thức cho phép truyền các lệnh trên và các tham số của chúng từ client đến server, đồng thời nhận và hiển thị các trả lời từ server (thí dụ khi client gửi lệnh dir, server sẽ trả lời bằng một danh
+
+sách các file. Trong trường hợp này client phải hiểu dữ liệu nhận được và hiển thị chúng lên màn hình. Trái lại khi gửi lệnh “get”, số liệu nhận được là số liệu dưới dạng nhị phân, và được lưu giữ vào một thư mục mặc định ở client)
+
+- Thiết kế chức năng quản lý gửi và nhận file. Trong trường hợp các file được truyền có kích thước lớn, cả bên phát và bên nhận phải có chức năng quản lý bộ đệm, tách file thành các gói nhỏ (bên phát) và ghép file từ các gói (ở bên thu)
